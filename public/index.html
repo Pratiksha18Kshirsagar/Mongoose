@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopX — Premium Store</title>
+  <meta name="description" content="ShopX - Your premium online shopping destination">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <!-- Backdrop for mobile nav -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-left">
+      <button id="side-menu-toggle" class="hamburger-btn">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#" class="logo" data-page="shop">Shop<span class="logo-accent">X</span></a>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="#" class="nav-link active" data-page="shop">Shop</a></li>
+        <li><a href="#" class="nav-link" data-page="products">Products</a></li>
+        <li><a href="#" class="nav-link" data-page="cart">Cart <span class="cart-badge" id="cart-badge">0</span></a></li>
+        <li><a href="#" class="nav-link" data-page="orders">Orders</a></li>
+        <li class="nav-divider"></li>
+        <li><a href="#" class="nav-link" data-page="add-product">+ Add Product</a></li>
+        <li><a href="#" class="nav-link" data-page="admin-products">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav-header">
+      <span class="logo">Shop<span class="logo-accent">X</span></span>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#" class="mobile-nav-link active" data-page="shop">🏠 Shop</a></li>
+      <li><a href="#" class="mobile-nav-link" data-page="products">📦 Products</a></li>
+      <li><a href="#" class="mobile-nav-link" data-page="cart">🛒 Cart</a></li>
+      <li><a href="#" class="mobile-nav-link" data-page="orders">📋 Orders</a></li>
+      <li class="mobile-divider"></li>
+      <li><a href="#" class="mobile-nav-link" data-page="add-product">➕ Add Product</a></li>
+      <li><a href="#" class="mobile-nav-link" data-page="admin-products">⚙️ Admin Products</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- SHOP PAGE -->
+    <section id="page-shop" class="page active">
+      <div class="page-header">
+        <h1>Welcome to Shop<span class="logo-accent">X</span></h1>
+        <p class="subtitle">Discover our premium collection</p>
+      </div>
+      <div class="grid" id="shop-product-grid">
+        <div class="loading-spinner"><div class="spinner"></div><p>Loading products...</p></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS PAGE -->
+    <section id="page-products" class="page">
+      <div class="page-header">
+        <h1>All Products</h1>
+        <p class="subtitle">Browse our complete catalog</p>
+      </div>
+      <div class="grid" id="products-grid">
+        <div class="loading-spinner"><div class="spinner"></div><p>Loading products...</p></div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DETAIL (hidden modal/overlay) -->
+    <section id="page-product-detail" class="page">
+      <div class="detail-container" id="product-detail-container">
+        <!-- filled dynamically -->
+      </div>
+    </section>
+
+    <!-- CART PAGE -->
+    <section id="page-cart" class="page">
+      <div class="page-header">
+        <h1>Your Cart</h1>
+        <p class="subtitle">Review your items before ordering</p>
+      </div>
+      <div id="cart-container">
+        <div class="loading-spinner"><div class="spinner"></div><p>Loading cart...</p></div>
+      </div>
+    </section>
+
+    <!-- ORDERS PAGE -->
+    <section id="page-orders" class="page">
+      <div class="page-header">
+        <h1>Your Orders</h1>
+        <p class="subtitle">Track your order history</p>
+      </div>
+      <div id="orders-container">
+        <div class="loading-spinner"><div class="spinner"></div><p>Loading orders...</p></div>
+      </div>
+    </section>
+
+    <!-- ADD PRODUCT PAGE -->
+    <section id="page-add-product" class="page">
+      <div class="page-header">
+        <h1 id="product-form-title">Add New Product</h1>
+        <p class="subtitle" id="product-form-subtitle">Fill in the details below</p>
+      </div>
+      <form id="product-form" class="premium-form">
+        <input type="hidden" id="edit-product-id" value="">
+        <div class="form-group">
+          <label for="title">Product Title</label>
+          <input type="text" id="title" name="title" placeholder="Enter product name..." required>
+        </div>
+        <div class="form-group">
+          <label for="imageUrl">Image URL</label>
+          <input type="url" id="imageUrl" name="imageUrl" placeholder="https://example.com/image.jpg" required>
+        </div>
+        <div class="form-group">
+          <label for="price">Price ($)</label>
+          <input type="number" id="price" name="price" step="0.01" min="0" placeholder="29.99" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4" placeholder="Describe the product..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="product-form-btn">
+            <span class="btn-icon">+</span> Add Product
+          </button>
+          <button type="button" class="btn btn-secondary" id="cancel-edit-btn" style="display:none;" onclick="cancelEdit()">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ADMIN PRODUCTS PAGE -->
+    <section id="page-admin-products" class="page">
+      <div class="page-header">
+        <h1>Admin — Manage Products</h1>
+        <p class="subtitle">Edit or remove products from your store</p>
+      </div>
+      <div class="grid" id="admin-product-grid">
+        <div class="loading-spinner"><div class="spinner"></div><p>Loading products...</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

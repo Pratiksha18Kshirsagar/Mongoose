@@ -281,8 +281,10 @@ function renderCart(items) {
 }
 
 function deleteFromCart(productId) {
-  fetch('/cart/' + productId, {
-    method: 'DELETE'
+  fetch('/cart-delete-item', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ productId: productId })
   })
     .then(res => res.json())
     .then(data => {

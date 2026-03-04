@@ -41,6 +41,7 @@ exports.getIndex = (req, res, next) => {
 exports.getCart = (req, res, next) => {
   req.user
     .populate('cart.items.productId')
+    .execPopulate()
     .then(user => {
       const products = user.cart.items;
       res.json({ cartItems: products });
@@ -66,22 +67,20 @@ exports.postCart = (req, res, next) => {
     });
 };
 
-exports.deleteCartProduct = (req, res, next) => {
-  const prodId = req.params.productId;
+exports.postCartDeleteProduct = (req, res, next) => {
+  const prodId = req.body.productId;
   req.user
-    .deleteItemFromCart(prodId)
+    .removeFromCart(prodId)
     .then(result => {
-      res.json({ message: 'Product removed from cart' });
+      res.redirect('/cart');
     })
-    .catch(err => {
-      console.log(err);
-      res.status(500).json({ message: 'Removing from cart failed' });
-    });
+    .catch(err => console.log(err));
 };
 
 exports.postOrder = (req, res, next) => {
   req.user
     .populate('cart.items.productId')
+    .execPopulate()
     .then(user => {
       const products = user.cart.items.map(i => {
         return { quantity: i.quantity, product: { ...i.productId._doc } };
